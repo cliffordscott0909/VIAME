@@ -32,8 +32,11 @@
 
 #include <sprokit/pipeline/config.h>
 #include <sprokit/pipeline/modules.h>
+#include <sprokit/pipeline/pipeline.h>
 #include <sprokit/pipeline/process.h>
 #include <sprokit/pipeline/process_registry.h>
+#include <sprokit/pipeline/scheduler.h>
+#include <sprokit/pipeline/scheduler_registry.h>
 
 #define TEST_ARGS ()
 
@@ -65,9 +68,17 @@ IMPLEMENT_TEST(envvar)
 {
   sprokit::load_known_modules();
 
-  sprokit::process_registry_t const reg = sprokit::process_registry::self();
+  sprokit::process_registry_t const preg = sprokit::process_registry::self();
 
   sprokit::process::type_t const proc_type = sprokit::process::type_t("test");
 
-  reg->create_process(proc_type, sprokit::process::name_t());
+  preg->create_process(proc_type, sprokit::process::name_t());
+
+  sprokit::scheduler_registry_t const sreg = sprokit::scheduler_registry::self();
+
+  sprokit::scheduler_registry::type_t const sched_type = sprokit::scheduler_registry::type_t("test");
+
+  sprokit::pipeline_t const pipeline = boost::make_shared<sprokit::pipeline>();
+
+  sreg->create_scheduler(sched_type, pipeline);
 }
