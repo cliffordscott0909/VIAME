@@ -32,6 +32,7 @@
 #define KWIVER_KWIVER_LOGGER_MANAGER_H_
 
 #include "kwiver_logger.h"
+#include <kwiversys/DynamicLoader.hxx>
 
 #include <string>
 #include <boost/noncopyable.hpp>
@@ -53,7 +54,7 @@ class kwiver_logger_manager
   :private boost::noncopyable
 {
 public:
-  virtual ~kwver_logger_manager();
+  virtual ~kwiver_logger_manager();
 
   /** Get the single instance of this class. */
   static kwiver_logger_manager * instance();
@@ -68,11 +69,11 @@ public:
 private:
   friend logger_handle_t get_logger( const char * const name );
 
-  logger_manager();
+  kwiver_logger_manager();
   void load_factory( std::string const& lib_name );
 
   boost::scoped_ptr< logger_ns::kwiver_logger_factory > m_logFactory;
-  vidtksys::DynamicLoader::LibraryHandle m_libHandle;
+  kwiversys::DynamicLoader::LibraryHandle m_libHandle;
 
   static kwiver_logger_manager * s_instance;
 }; // end class kwiver_logger_manager
