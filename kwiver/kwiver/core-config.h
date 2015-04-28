@@ -31,7 +31,7 @@
 #ifndef KWIVER_CORE_CORE_CONFIG_H
 #define KWIVER_CORE_CORE_CONFIG_H
 
-#include <exim_config.h>
+#include <kwiver/exim_config.h>
 
 /**
  * \file core-config.h
