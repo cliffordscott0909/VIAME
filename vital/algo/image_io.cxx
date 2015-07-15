@@ -51,8 +51,6 @@ namespace kwiver {
 namespace vital {
 namespace algo {
 
-using namespace kwiver::vital;
-
 image_container_sptr
 image_io
 ::load(std::string const& filename) const
