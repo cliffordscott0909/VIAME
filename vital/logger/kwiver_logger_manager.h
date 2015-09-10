@@ -35,8 +35,8 @@
 #include <kwiversys/DynamicLoader.hxx>
 
 #include <string>
-#include <boost/noncopyable.hpp>
-#include <boost/scoped_ptr.hpp>
+#include <memory>
+#include <vital/noncopyable.h>
 
 namespace kwiver {
 namespace vital {
@@ -56,7 +56,7 @@ namespace logger_ns {
  * singleton created by the static instance() method.
  */
 class kwiver_logger_manager
-  :private boost::noncopyable
+  :private kwiver::vital::noncopyable
 {
 public:
   virtual ~kwiver_logger_manager();
