@@ -32,6 +32,8 @@
 #define KWIVER_CONFIG_BLOCK_TYPES_H_
 
 #include <string>
+#include <memory>
+#include <vector>
 
 //
 // Define config block supporting types
@@ -39,6 +41,8 @@
 
 namespace kwiver {
 namespace vital {
+
+class config_block;
 
 /// The type that represents a configuration value key.
 typedef std::string config_block_key_t;
