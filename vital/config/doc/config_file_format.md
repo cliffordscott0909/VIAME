@@ -1,3 +1,6 @@
+/**
+*  \page config_file_format Config File format
+
 # vital Configuration File Format
 
 ## Introduction
@@ -11,6 +14,13 @@ Configuration files are used to establish a key, value store that is available w
 Configuration entires are in  a < key > = < value > format. The key specifies a name for the entry that is assigned the value. All values are treated as strings. No interpretation is done when reading configuration entries. All leading and trailing spaces are removed from the *value* string. Spaces embedded in the *value* portion are retained.
 
 If the *value* string is enclosed in quotes, the quotes will become part of the value and passed to the program.
+
+The simplest form of a congig entry is:
+
+```
+simple = value
+
+```
 
 Configuration entries can be grouped so that entries for a specific can be specified as a subblock. For example configuration items for the *foo* algorithm can be specified as
 
@@ -30,7 +40,7 @@ Comments start wth the '#' character and continue to the end of line. When a com
 
 ### Block Specification
 
-In some cases the fully qualified configuration key can become long and unwieldy. The block directive can be used to establish a configuration context to be applied to the enclosed configuration entries. 
+In some cases the fully qualified configuration key can become long and unwieldy. The block directive can be used to establish a configuration context to be applied to the enclosed configuration entries.
 `block alg`
 Starts a block with the *alg* block name and all entries within the block will have `alg:` prepended to the entry name.
 ```
@@ -81,7 +91,9 @@ There are cases where an algorithm needs an external file containing binary data
 
 The solution is to specify the location of these external files relative to the configuration file and use the *relativepath* modifier construct a full, absolute path at run time by prepending the con figuration file directory path to the value.
 
-`relativepath data_file = ../data/online_dat.dat`
+```
+relativepath data_file = ../data/online_dat.dat
+```
 
 If the current configuration file is `/home/vital/project/config/blue/foo.config`, the resulting config entry for **data_file** will be `/home/vital/project/config/blue/../data/online.dat`
 
@@ -106,10 +118,14 @@ The macro providers are listed below and discussed in the following sections.
 ### LOCAL Macro Provider
 
 This macro provider supplies values that have been stored previously in the config file. Local values are specified in the config file using the ":=" operator. For example the config entry
-`mode := online`
+```
+mode := online
+```
 makes `$LOCAL{mode}` available in subsequent configuration entries.
 
-`config_file = data/$LOCAL{mode}/model.dat`
+```
+config_file = data/$LOCAL{mode}/model.dat
+```
 
 This type of macro definition can appear anywhere in a config file and becomes available for use on the next line. The current block context has no effect on the name of the macro.
 
@@ -127,7 +143,7 @@ makes the value available by specifying `$CONFIG{foo:bar}` to following lines in
 
 This macro provider supports the following symbols derived from the current host operating system environment.
 
-- csd - current working directory
+- cwd - current working directory
 - numproc - number of processors in the current system
 - totalvirtualmemory - number of KB of total virtual memory
 - availablevirtualmemory - number of KB of available virtual memory
@@ -143,3 +159,5 @@ This macro provider supports the following symbols derived from the current host
 - islinux - TRUE if running on Linux system
 - isapple - TRUE if running on Apple system
 - is64bits - TRUE if running on a 64 bit machine
+
+*/
