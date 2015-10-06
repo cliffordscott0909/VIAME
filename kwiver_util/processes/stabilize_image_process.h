@@ -10,7 +10,7 @@
 #include <sprokit/pipeline/process.h>
 #include "kwiver_processes_export.h"
 
-#include <boost/scoped_ptr.hpp>
+#include <memory>
 
 namespace kwiver
 {
@@ -46,7 +46,7 @@ class KWIVER_PROCESSES_NO_EXPORT stabilize_image_process
 
 
     class priv;
-    boost::scoped_ptr<priv> d;
+    const std::unique_ptr<priv> d;
  }; // end class stabilize_image_process
 
 
