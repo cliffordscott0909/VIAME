@@ -47,18 +47,12 @@ extern "C"
 #include <vital/bindings/c/error_handle.h>
 #include <vital/bindings/c/image.h>
 
-
 /// VITAL Image opaque structure
 typedef struct vital_image_container_s vital_image_container_t;
-
 
 /// Create a new, simple image container around an image
 VITAL_C_EXPORT
 vital_image_container_t* vital_image_container_new_simple( vital_image_t *img );
-
-// Adopt previously created image container
-VITAL_C_EXPORT
-vital_image_container_t* vital_image_container_from_sptr( void* sptr );
 
 /// Destroy a vital_image_container_t instance
 VITAL_C_EXPORT
