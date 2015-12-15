@@ -29,13 +29,14 @@
  */
 
 
-#ifndef SMQTK_DESCRIPTOR_H
-#define SMQTK_DESCRIPTOR_H
+#ifndef _KWIVER_SMQTK_DESCRIPTOR_H
+#define _KWIVER_SMQTK_DESCRIPTOR_H
 
 #include <memory>
 #include <vector>
 #include <opencv2/opencv.hpp>
 
+namespace kwiver {
 
 // -----------------------------------------------------------------
 /**
@@ -51,7 +52,7 @@ public:
   SMQTK_Descriptor();
   ~SMQTK_Descriptor();
 
-  std::vector< double > ExtractSMQTK(  cv::Mat cv_img, std::istream const& config );
+  std::vector< double > ExtractSMQTK(  cv::Mat cv_img, std::string const& config_file );
 
 protected:
 
@@ -64,4 +65,6 @@ private:
 
 }; // end class SMQTK_Descriptor
 
-#endif /* SMQTK_DESCRIPTOR_H */
+} // end namespace
+
+#endif /* _KWIVER_SMQTK_DESCRIPTOR_H */
