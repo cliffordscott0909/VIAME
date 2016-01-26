@@ -36,12 +36,10 @@
 #ifndef KWIVER_VITAL_CPU_TIMER_H
 #define KWIVER_VITAL_CPU_TIMER_H
 
-#include <vital/vital_config.h>
-
-#if VITAL_USE_CHRONO
+#include <vital/util/timer.h>
 
 #include <string>
-#include <chrono>
+#include <ctime>
 #include <iostream>
 
 
@@ -52,13 +50,18 @@ namespace vital {
 /**
  * @brief Interval timer class.
  *
- * This class represents an interval timer.
+ * This class represents an interval timer that measures CPU time. The
+ * time reported is summed over all cores/threads active, so the
+ * resulting time could be greater than wall clock time.
+
  */
-class cpu_timer
+class VITAL_EXPORT cpu_timer
+  : public timer
 {
 public:
   cpu_timer()
-    : m_active(false)
+    : m_start(0),
+      m_end(0)
   { }
 
 
@@ -67,17 +70,17 @@ public:
     m_active = false;
   }
 
-  static bool timer_available() { return true; }
+  virtual  bool timer_available() { return true; }
 
   /**
    * @brief Start the timer.
    *
    * The clock time when this timer is started is saved.
    */
-  void start()
+  virtual void start()
   {
     m_active = true;
-    m_start = std::chrono::system_clock::now();
+    m_start = std::clock();
   }
 
 
@@ -87,10 +90,10 @@ public:
    * The time this clock was stopped is saved. This value is used to
    * determine the elapsed time.
    */
-  void stop()
+  virtual void stop()
   {
     m_active = false;
-    m_end = std::chrono::system_clock::now();
+    m_end = std::clock();
   }
 
 
@@ -102,138 +105,32 @@ public:
    *
    * @return Seconds since the timer was started.
    */
-  double elapsed() const
+  virtual double elapsed() const
   {
     if (m_active)
     {
       // Take a snapshot of the interval.
-      std::chrono::duration< double > elapsed_seconds = std::chrono::system_clock::now() - m_start;
-      return elapsed_seconds.count();
+      std::clock_t elapsed_seconds = std::clock() - m_start;
+      return elapsed_seconds / (double) CLOCKS_PER_SEC;
     }
     else
     {
-      std::chrono::duration< double > elapsed_seconds = m_end - m_start;
-      return elapsed_seconds.count();
+      std::clock_t elapsed_seconds = m_end - m_start;
+      return elapsed_seconds/ (double) CLOCKS_PER_SEC;
     }
   }
 
-
-  /**
-   * @brief Is timer active
-   *
-   * This method returns whether the timer is active or not.
-   *
-   * @return \b true if timer is currently active, \b false if not.
-   */
-  bool is_active() const
-  {
-    return m_active;
-  }
-
-
 private:
 
-  std::chrono::time_point< std::chrono::system_clock > m_start;
-  std::chrono::time_point< std::chrono::system_clock > m_end;
-  bool m_active;
+  std::clock_t m_start;
+  std::clock_t m_end;
 
 }; // end class cpu_timer
 
-
-
-// -----------------------------------------------------------------
-/**
- * @brief Scoped CPU timer.
- *
- * This class represents a CPU timer that measures the lifetime of
- * this class in seconds.
- */
-class scoped_cpu_timer
-{
-public:
-  scoped_cpu_timer()
-  {
-    m_timer.start();
-  }
-
-  scoped_cpu_timer( std::string const& title )
-    : m_title( title )
-  {
-    m_timer.start();
-  }
-
-  ~scoped_cpu_timer()
-  {
-    m_timer.stop();
-    format_interval( m_timer.elapsed() );
-  }
-
-protected:
-  /**
-   * @brief Format time interval.
-   *
-   * This method formats the elapsed time interval. Derived classes
-   * can redirect the output to a logger or a file as desired.
-   *
-   * @param interval Number of seconds in interval
-   */
-  void format_interval( double interval )
-  {
-    if ( ! m_title.empty() )
-    {
-      std::cerr << m_title << " - ";
-    }
-
-    std::cerr << "elapsed time: " << interval << "sec\n";
-  }
-
-  std::string m_title; //< optional measurement title string
-
-private:
-
-  cpu_timer m_timer;
-
-}; // end class cpu_timer
+// instantiate scoped timer
+template class scoped_timer< cpu_timer >;
+typedef scoped_timer< cpu_timer > scoped_cpu_timer;
 
 } }   // end namespace
 
-#else // ==================================================================
-
-namespace kwiver {
-namespace vital {
-
-/*
- * Empty implementation where chrono is not supported.
- */
-class cpu_timer
-{
-public:
-  cpu_timer()  { }
-  ~cpu_timer() { }
-
-  static bool timer_available() { return false; }
-
-  void start() { }
-  void stop() { }
-  double elapsed() const { return 0; }
-  bool is_active() const { return false; }
-}; // end class cpu_timer
-
-
-// ------------------------------------------------------------------
-class scoped_cpu_timer
-{
-public:
-  // -- CONSTRUCTORS --
-  scoped_cpu_timer() { }
-  scoped_cpu_timer( std::string const& ) { }
-
-  ~scoped_cpu_timer() { }
-
-}; // end class scoped_timer
-
-} }   // end namespace
-
-#endif
-
-#endif /* KWIVER_VITAL_SCOPED_TIMER_H */
+#endif /* KWIVER_VITAL_CPU_TIMER_H */
