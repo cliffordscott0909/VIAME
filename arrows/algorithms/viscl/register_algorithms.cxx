@@ -35,7 +35,7 @@
 
 #include "register_algorithms.h"
 
-#include <arrows/plugin_interface/algorithm_plugin_interface_macros.h>
+#include <arrows/algorithms/algorithm_plugin_interface_macros.h>
 #include <arrows/algorithms/viscl/convert_image.h>
 #include <arrows/algorithms/viscl/detect_features.h>
 #include <arrows/algorithms/viscl/extract_descriptors.h>
@@ -52,10 +52,10 @@ int register_algorithms( vital::registrar &reg )
 {
   REGISTRATION_INIT( reg );
 
-  REGISTER_TYPE( algorithms::vcl::convert_image );
-  REGISTER_TYPE( algorithms::vcl::detect_features );
-  REGISTER_TYPE( algorithms::vcl::extract_descriptors );
-  REGISTER_TYPE( algorithms::vcl::match_features );
+  REGISTER_TYPE( vcl::convert_image );
+  REGISTER_TYPE( vcl::detect_features );
+  REGISTER_TYPE( vcl::extract_descriptors );
+  REGISTER_TYPE( vcl::match_features );
 
   REGISTRATION_SUMMARY();
   return REGISTRATION_FAILURES();
