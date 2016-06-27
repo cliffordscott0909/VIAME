@@ -39,5 +39,6 @@ __author__ = 'paul.tunison@kitware.com'
 # Convenience imports of algorithm definition types to the module level
 from .algorithm import VitalAlgorithm
 from .convert_image import ConvertImage
+from .estimate_similarity_transform import EstimateSimilarityTransform
 from .image_io import ImageIo
 from .track_features import TrackFeatures
