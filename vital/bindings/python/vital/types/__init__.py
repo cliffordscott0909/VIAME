@@ -44,6 +44,9 @@ from .image import Image
 from .image_container import ImageContainer
 from .rotation import Rotation
 
+# Required EigenArray
+from .homography import Homography
+
 # Requires EigenArray and RGBColor
 from .feature import Feature
 
