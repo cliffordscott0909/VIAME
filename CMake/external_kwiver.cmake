@@ -5,7 +5,9 @@
 #   VIAME_BUILD_INSTALL_PREFIX - directory install target
 #   VIAME_PACKAGES_DIR - location of git submodule packages
 #   VIAME_ARGS_COMMON -
-#
+##
+
+set( VIAME_PROJECT_LIST ${VIAME_PROJECT_LIST} kwiver )
 
 ExternalProject_Add(kwiver
   DEPENDS fletch
