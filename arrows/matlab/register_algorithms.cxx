@@ -37,6 +37,7 @@
 #include <arrows/algorithm_plugin_interface_macros.h>
 
 #include <arrows/matlab/matlab_image_object_detector.h>
+#include <arrows/matlab/matlab_image_filter.h>
 
 namespace kwiver {
 namespace arrows {
@@ -48,6 +49,7 @@ int register_algorithms( vital::registrar &reg )
   REGISTRATION_INIT( reg );
 
   REGISTER_TYPE( matlab_image_object_detector );
+  REGISTER_TYPE( matlab_image_filter );
 
   REGISTRATION_SUMMARY();
   return REGISTRATION_FAILURES();
