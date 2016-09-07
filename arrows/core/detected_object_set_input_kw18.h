@@ -69,8 +69,6 @@ private:
   std::unique_ptr< priv > d;
 };
 
-
 } } } // end namespace
-
 
 #endif // KWIVER_ARROWS_CORE_DETECTED_OBJECT_SET_INPUT_KW18_H
