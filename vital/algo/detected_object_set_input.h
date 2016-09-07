@@ -30,7 +30,7 @@
 
 /**
  * \file
- * \brief Interface for detected_object_set input/output
+ * \brief Interface for detected_object_set input
  */
 
 #ifndef _VITAL_DETECTED_OBJECT_SET_INPUT_H
@@ -48,18 +48,16 @@ namespace kwiver {
 namespace vital {
 namespace algo {
 
-
 // ----------------------------------------------------------------
 /**
- * @brief Read and write detected object sets
+ * @brief Read detected object sets
  *
  * This class is the abstract base class for the detected object set
- * reader and writer.
+ * writer.
  *
  * Detection sets from multiple images are stored in a single file
  * with enough information to recreate a unique image identifier,
- * usually the file name, and an associated wet of detections.
- *
+ * usually the file name, and an associated set of detections.
  */
 class VITAL_EXPORT detected_object_set_input
   : public kwiver::vital::algorithm_def<detected_object_set_input>

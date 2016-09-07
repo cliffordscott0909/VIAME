@@ -1,5 +1,5 @@
 /*ckwg +29
- * Copyright 2013-2015 by Kitware, Inc.
+ * Copyright 2016 by Kitware, Inc.
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -59,7 +59,8 @@ detected_object_set_input
 
 detected_object_set_input
 ::~detected_object_set_input()
-{ }
+{
+}
 
 
 // ------------------------------------------------------------------
@@ -89,6 +90,7 @@ detected_object_set_input
 }
 
 
+// ------------------------------------------------------------------
 void
 detected_object_set_input
 ::use_stream( std::unique_ptr< std::istream > strm )
