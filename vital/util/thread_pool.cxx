@@ -42,6 +42,7 @@
 #include "thread_pool.h"
 
 #include <vital/util/thread_pool_builtin_backend.h>
+#include <vital/util/thread_pool_sync_backend.h>
 
 
 namespace kwiver {
@@ -55,7 +56,8 @@ public:
 
   priv()
   {
-    backend.reset( new thread_pool_builtin_backend() );
+    //backend.reset( new thread_pool_builtin_backend() );
+    backend.reset( new thread_pool_sync_backend() );
   }
 
   std::unique_ptr<thread_pool::backend> backend;
