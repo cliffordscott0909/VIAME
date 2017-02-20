@@ -53,16 +53,7 @@ class VITAL_ALGO_EXPORT dynamic_configuration :
 public:
   static std::string static_type_name() { return "dynamic_configuration:"; }
 
-  /// Check that the algorithm's configuration config_block is valid
-  /**
-   * This checks solely within the provided \c config_block and not against
-   * the current state of the instance. This isn't static for inheritance
-   * reasons.
-   *
-   * \param config  The config block to check configuration of.
-   *
-   * \returns true if the configuration check passed and false if it didn't.
-   */
+  virtual void set_configuration( config_block_sptr config ) = 0;
   virtual bool check_configuration( config_block_sptr config ) const = 0;
 
   /// Return dynamic configuration values
