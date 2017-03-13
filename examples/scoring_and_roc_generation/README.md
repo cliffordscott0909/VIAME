@@ -1,7 +1,7 @@
 Scoring Notes
 -------------
 
-The kwant package provides a scoring tool that can be used to
+The KWANT package provides a scoring tool that can be used to
 calculate the probability of detecting an item. The input to this tool
 must be in the KitWare kw18 format. Several scripts are provided to
 convert habcam annotations and Scallop-TK output to kw18 format. The
