@@ -58,14 +58,14 @@ public:
    *
    * @param pipe constructed pipeline from pipeline builder.
    */
-  export_pipe( const sprokit::pipeline_builder_sptr builder );
+  export_pipe( const sprokit::pipeline_builder& builder );
   virtual ~export_pipe();
 
   // Generate output for pipeline
   virtual void generate( std::ostream& str );
 
 private:
-  const sprokit::pipeline_builder_sptr  m_builder;
+  const sprokit::pipeline_builder&  m_builder;
 }; // end class export_pipe
 
 } // end namespace
