@@ -1,3 +1,4 @@
+
 /*ckwg +29
  * Copyright 2017 by Kitware, Inc.
  * All rights reserved.
@@ -36,7 +37,6 @@ namespace arrows {
 namespace database {
 
 class db_connection::priv
-
 {
 public:
 
@@ -65,14 +65,6 @@ db_connection::db_connection(std::string conn_str)
 #endif
   d_->connect_string_ += ( ";@blob=bytea");
   d_->connect_string_ += ";" + conn_str;
-
-    /*
-      connect_string_ += ( ";host=" + db_host);
-      connect_string_ += ( ";user=" + db_user);
-      connect_string_ += ( ";password=" + db_pass);
-      connect_string_ += ( ";dbname=" + db_name);
-      connect_string_ += ( ";port=" + db_port);
-    */
 }
 
 db_connection::~db_connection()
