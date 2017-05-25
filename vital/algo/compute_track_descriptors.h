@@ -40,14 +40,14 @@
 
 #include <vital/algo/algorithm.h>
 #include <vital/types/image_container.h>
-#include <vital/types/descriptor_set.h>
+#include <vital/types/track_descriptor.h>
 #include <vital/types/track_set.h>
 
 namespace kwiver {
 namespace vital {
 namespace algo {
 
-/// An abstract base class for extracting feature descriptors
+/// An abstract base class for computing track descriptors
 class VITAL_ALGO_EXPORT compute_track_descriptors
   : public kwiver::vital::algorithm_def<compute_track_descriptors>
 {
@@ -55,18 +55,16 @@ public:
   /// Return the name of this algorithm
   static std::string static_type_name() { return "compute_track_descriptors"; }
 
-  /// Extract from the image a descriptor corresoponding to each feature
+  /// Compute track descriptors given an image and tracks
   /**
    * \param image_data contains the image data to process
-   * \param features the feature locations at which descriptors are extracted
-   * \param image_mask Mask image of the same dimensions as \p image_data where
-   *                   positive values indicate regions of \p image_data to
-   *                   consider.
-   * \returns a set of feature descriptors
+   * \param tracks the tracks to extract descriptors around
+   *
+   * \returns a set of track descriptors
    */
-  virtual kwiver::vital::descriptor_set_sptr
-  extract( kwiver::vital::image_container_sptr image_data,
-           kwiver::vital::track_set_sptr tracks ) const = 0;
+  virtual kwiver::vital::track_descriptor_set_sptr
+  compute( kwiver::vital::image_container_sptr image_data,
+           kwiver::vital::track_set_sptr tracks ) = 0;
 
 protected:
   compute_track_descriptors();
