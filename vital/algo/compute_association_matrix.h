@@ -30,7 +30,7 @@
 
 /**
  * \file
- * \brief compute_association_cost_matrix algorithm definition
+ * \brief compute_association_matrix algorithm definition
  */
 
 #ifndef VITAL_ALGO_COMPUTE_ASSOCIATION_MATRIX_H_
@@ -58,17 +58,17 @@ public:
 
   /// Compute an association matrix given detections and tracks
   /**
-   * \param image contains the input image for the current frame
    * \param fid frame ID
+   * \param image contains the input image for the current frame
    * \param tracks active track set from the last frame
    * \param detections detected object sets from the current frame
    * \returns an association matrix
    */
   virtual kwiver::vital::matrix_2x2d
-  compute(frame_id_t fid,
-          kwiver::vital::image_container_sptr image,          
-          kwiver::vital::object_track_set_sptr tracks,
-          kwiver::vital::detection_set_sptr detections ) const = 0;
+  compute( frame_id_t fid,
+           kwiver::vital::image_container_sptr image,          
+           kwiver::vital::object_track_set_sptr tracks,
+           kwiver::vital::detection_set_sptr detections ) const = 0;
 
 protected:
   compute_association_matrix();
