@@ -30,7 +30,7 @@
 
 /**
  * \file
- * \brief This file contains the implementation of a geo polygon.
+ * \brief This file contains the implementation of a database query.
  */
 
 #include "database_query.h"
