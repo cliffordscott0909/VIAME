@@ -36,7 +36,7 @@
 #ifndef VITAL_DESCRIPTOR_REQUEST_H_
 #define VITAL_DESCRIPTOR_REQUEST_H_
 
-#include "image.h"
+#include "image_container.h"
 #include "bounding_box.h"
 #include "timestamp.h"
 #include "track_descriptor.h"
@@ -55,7 +55,7 @@ namespace vital {
 /// A representation of a descriptor request.
 ///
 /// This is used by some arbitrary GUI or other input to request and return
-/// computed descriptors on some region of input imagery.
+/// computed descriptors on some region of arbitrary input imagery.
 class VITAL_EXPORT descriptor_request
 {
 public:
