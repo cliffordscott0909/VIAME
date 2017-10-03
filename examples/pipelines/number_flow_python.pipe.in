@@ -12,7 +12,7 @@ process numbersource
 process numbersink
   :: kw_print_number_process
 
-  :output numbers_from_python.txt
+  :output @EXAMPLE_DIR@/pipelines/output/numbers_from_python.txt
 
 # ================================================================
 # global pipeline config

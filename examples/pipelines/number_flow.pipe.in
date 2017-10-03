@@ -12,7 +12,7 @@ process numbersource
 process numbersink
   :: print_number
 
-  :output numbers.txt
+  :output @EXAMPLE_DIR@/pipelines/output/numbers.txt
 
 # ================================================================
 # global pipeline config
