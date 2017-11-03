@@ -51,8 +51,6 @@
 namespace kwiver {
   namespace vital {
 
-
-
     class keyframe_data;
     /// Shared pointer for base keyframe_data type
     typedef std::shared_ptr< keyframe_data > keyframe_data_sptr;
@@ -71,7 +69,11 @@ namespace kwiver {
 
       ~keyframe_data();
 
-      virtual bool is_keyframe(frame_id_t frame) = 0;
+      virtual bool is_keyframe(frame_id_t frame) const = 0;
+
+      virtual bool add_keyframe(frame_id_t frame) = 0;
+
+      virtual bool remove_keyframe(frame_id_t frame) = 0;
     };
   }
 } // end namespace vital
