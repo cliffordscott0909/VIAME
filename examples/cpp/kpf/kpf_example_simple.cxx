@@ -171,9 +171,11 @@ write_detections_to_stream( ostream& os,
   // each detection becomes a KPF record; its contents become packets.
   //
 
+  // Here, we explicitly leave the schema unspecified.
+
   for (const auto& det: dets )
   {
-    w
+    w.set_schema( KPF::schema_style::UNSPECIFIED )
       << KPF::writer< KPFC::id_t >( det.detection_id, KPFC::id_t::DETECTION_ID )
       << KPF::writer< KPFC::timestamp_t >( det.frame_number, KPFC::timestamp_t::FRAME_NUMBER )
       << KPF::writer< KPFC::conf_t>( det.confidence, DETECTOR_DOMAIN )
