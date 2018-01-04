@@ -49,7 +49,7 @@ std::vector<double> intrinsicsToOpenCV(vital::camera_intrinsics_sptr intrinsics)
   {
     ocv_dist[i] = kw_dist[i];
   }
-  
+
   return ocv_dist;
 }
 
