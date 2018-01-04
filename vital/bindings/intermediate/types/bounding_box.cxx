@@ -28,12 +28,33 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include <vital/bindings/c/types/bounding_box.h>
+#include <vital/types/bounding_box.h>
+
+#include <Eigen/Core>
 
 #include <pybind11/pybind11.h>
+#include <pybind11/eigen.h>
 
 namespace py = pybind11;
 
+typedef kwiver::vital::bounding_box<double> bbox;
+
 PYBIND11_MODULE(_bounding_box, m)
 {
+
+  py::class_<bbox, std::shared_ptr<bbox>>(m, "BoundingBox")
+  .def(py::init<Eigen::Matrix<double,2,1>, Eigen::Matrix<double,2,1>>())
+  .def(py::init<Eigen::Matrix<double,2,1>, double, double>())
+  .def(py::init<double, double, double, double>())
+  .def("center", &bbox::center)
+  .def("upper_left", &bbox::upper_left)
+  .def("lower_right", &bbox::lower_right)
+  .def("min_x", &bbox::min_x)
+  .def("min_y", &bbox::min_y)
+  .def("max_x", &bbox::max_x)
+  .def("max_y", &bbox::max_y)
+  .def("width", &bbox::width)
+  .def("height", &bbox::height)
+  .def("area", &bbox::area)
+  ;
 }
