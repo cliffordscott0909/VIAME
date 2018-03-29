@@ -35,7 +35,7 @@
 
 #include "image_io.h"
 
-#include <arrows/gdal/image_container.h>
+#include <gdal_priv.h>
 
 namespace kwiver {
 namespace arrows {
@@ -50,7 +50,15 @@ vital::image_container_sptr
 image_io
 ::load_(const std::string& filename) const
 {
-  return vital::image_container_sptr(new gdal::image_container());
+  GDALAllRegister();
+
+  std::shared_ptr<GDALDataset> gdalDataset;
+
+  gdalDataset.reset( static_cast<GDALDataset*>(
+    GDALOpen( filename.c_str(), GA_ReadOnly ) ) );
+
+  vital::image img;
+  return std::make_shared<vital::simple_image_container>(img);
 }
 
 
