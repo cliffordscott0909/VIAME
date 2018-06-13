@@ -33,6 +33,12 @@
 
 #include <arrows/serialize/json/kwiver_algo_serialize_json_export.h>
 #include <vital/algo/data_serializer.h>
+#include <vital/types/bounding_box.h>
+
+namespace cereal {
+  class JSONOutputArchive;
+  class JSONInputArchive;
+} // end namespace cereal
 
 namespace kwiver {
 namespace arrows {
@@ -54,6 +60,11 @@ public:
 
   virtual std::shared_ptr< std::string > serialize( const kwiver::vital::any& item );
   virtual const kwiver::vital::any deserialize( std::shared_ptr< std::string > message );
+
+  // Converters that can be used in cases of nested structures
+  static void save( cereal::JSONOutputArchive& archive, const kwiver::vital::bounding_box_d& bbox );
+  static void load( cereal::JSONInputArchive& archive, kwiver::vital::bounding_box_d& bbox );
+
 };
 
 } } } }       // end namespace kwiver

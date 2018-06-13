@@ -60,13 +60,10 @@ serialize( const kwiver::vital::any& item )
     kwiver::vital::any_cast< kwiver::vital::bounding_box_d > ( item );
 
   std::stringstream msg;
+  msg << "bounding_box "; // add type tag
   {
     cereal::JSONOutputArchive ar( msg );
-
-    ar( cereal::make_nvp( "min_x", bbox.min_x() ),
-        cereal::make_nvp( "min_y", bbox.min_y() ),
-        cereal::make_nvp( "max_x", bbox.max_x() ),
-        cereal::make_nvp( "max_y", bbox.max_y() ) );
+    save( ar, bbox );
   }
 
   return std::make_shared< std::string > ( msg.str() );
@@ -79,20 +76,48 @@ bounding_box::
 deserialize( std::shared_ptr< std::string > message )
 {
   std::stringstream msg(*message);
-  double min_x, min_y, max_x, max_y;
+  kwiver::vital::bounding_box_d bbox{ 0, 0, 0, 0 };
+  std::string tag;
+  msg >> tag;
 
+  if (tag != "bounding_box" )
+  {
+    LOG_ERROR( logger(), "Invalid data type tag received. Expected \"bounding_box\", received \""
+               << tag << "\". Message dropped." );
+  }
+  else
   {
     cereal::JSONInputArchive ar( msg );
-
-    ar( CEREAL_NVP( min_x ),
-        CEREAL_NVP( min_y ),
-        CEREAL_NVP( max_x ),
-        CEREAL_NVP( max_y ) );
+    load( ar, bbox );
   }
 
-  kwiver::vital::bounding_box_d bbox { min_x, min_y, max_x, max_y };
-
   return kwiver::vital::any(bbox);
+}
+
+// ----------------------------------------------------------------------------
+void
+bounding_box::
+save( cereal::JSONOutputArchive& archive, const kwiver::vital::bounding_box_d& bbox )
+{
+  archive( cereal::make_nvp( "min_x", bbox.min_x() ),
+           cereal::make_nvp( "min_y", bbox.min_y() ),
+           cereal::make_nvp( "max_x", bbox.max_x() ),
+           cereal::make_nvp( "max_y", bbox.max_y() ) );
+}
+
+// ----------------------------------------------------------------------------
+void
+bounding_box::
+load( cereal::JSONInputArchive& archive, kwiver::vital::bounding_box_d& bbox )
+{
+  double min_x, min_y, max_x, max_y;
+
+  archive( CEREAL_NVP( min_x ),
+           CEREAL_NVP( min_y ),
+           CEREAL_NVP( max_x ),
+           CEREAL_NVP( max_y ) );
+
+  bbox = kwiver::vital::bounding_box_d( min_x, min_y, max_x, max_y );
 }
 
 } } } }       // end namespace kwiver
