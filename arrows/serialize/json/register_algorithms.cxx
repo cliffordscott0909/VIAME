@@ -70,7 +70,7 @@ register_algorithm( kwiver::vital::plugin_loader& vpm )
 
 // ----------------------------------------------------------------------------
 extern "C"
-KWIVER_ALGO_SERIALIZE_JSON_EXPORT
+KWIVER_SERIALIZE_JSON_EXPORT
 void
 register_factories( kwiver::vital::plugin_loader& vpm )
 {
