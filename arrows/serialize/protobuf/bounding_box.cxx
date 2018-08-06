@@ -30,9 +30,6 @@
 
 #include "bounding_box.h"
 
-
-#include "bounding_box.pb.h"
-
 namespace kwiver {
 namespace arrows {
 namespace serialize {
@@ -62,21 +59,19 @@ serialize( const data_serializer::serialize_param_t elements )
   kwiver::vital::bounding_box_d bbox =
     kwiver::vital::any_cast< kwiver::vital::bounding_box_d > ( elements.at( DEFAULT_ELEMENT_NAME ) );
 
-  std::stringstream msg;
+  std::ostringstream msg;
   msg << "bounding_box "; // add type tag
 
-  // define our protobuf
-  vital_types::bounding_box proto_bbox;
-  proto_bbox.set_xmin( bbox.min_x() );
-  proto_bbox.set_ymin( bbox.min_y() );
-  proto_bbox.set_xmax( bbox.max_x() );
-  proto_bbox.set_ymax( bbox.max_y() );
+  vital::protobuf::bounding_box proto_bbox;
+  convert_protobuf( bbox, proto_bbox );
 
-  proto_bbox.SerializeToString( &msg );
+  if ( ! proto_bbox.SerializeToOstream( &msg ) )
+  {
+    // throw something
+  }
 
   return std::make_shared< std::string > ( msg.str() );
 }
-
 
 // ----------------------------------------------------------------------------
 vital::algo::data_serializer::deserialize_result_t
@@ -85,6 +80,7 @@ deserialize( std::shared_ptr< std::string > message )
 {
   kwiver::vital::bounding_box_d bbox{ 0, 0, 0, 0 };
 
+  std::istringstream msg( *message );
   std::string tag;
   msg >> tag;
 
@@ -96,13 +92,13 @@ deserialize( std::shared_ptr< std::string > message )
   else
   {
     // define our protobuf
-    vital_types::bounding_box proto_bbox;
-    proto_bbox.ParseFromString( message );
+    vital::protobuf::bounding_box proto_bbox;
+    if ( ! proto_bbox.ParseFromIstream( &msg ) )
+    {
+      // throw something
+    }
 
-    bbox = bounding_box_d( proto_bbox.xmin(),
-                           proto_bbox.ymin(),
-                           proto_bbox.xmax(),
-                           proto_bbox.ymax());
+    convert_protobuf( proto_bbox, bbox );
   }
 
   deserialize_result_t res;
@@ -111,6 +107,29 @@ deserialize( std::shared_ptr< std::string > message )
   return res;
 }
 
+// ----------------------------------------------------------------------------
+bool bounding_box::
+convert_protobuf( const vital::protobuf::bounding_box&  proto_bbox,
+                  kwiver::vital::bounding_box_d& bbox )
+ {
+   bbox = kwiver::vital::bounding_box_d( proto_bbox.xmin(),
+                                         proto_bbox.ymin(),
+                                         proto_bbox.xmax(),
+                                         proto_bbox.ymax());
+    return true;
+ }
 
+// ----------------------------------------------------------------------------
+bool bounding_box::
+convert_protobuf( const kwiver::vital::bounding_box_d& bbox,
+                  vital::protobuf::bounding_box&  proto_bbox )
+{
+  proto_bbox.set_xmin( bbox.min_x() );
+  proto_bbox.set_ymin( bbox.min_y() );
+  proto_bbox.set_xmax( bbox.max_x() );
+  proto_bbox.set_ymax( bbox.max_y() );
+
+  return true;
+}
 
 } } } } // end namespace
