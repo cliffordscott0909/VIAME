@@ -1,0 +1,1 @@
+dir /s/b "images\*" > input_list.txt

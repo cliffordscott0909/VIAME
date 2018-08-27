@@ -1,1 +1,1 @@
-dir /s/b "image_frames\*.bmp" > input_list.txt
+dir /s/b "images\*" > input_list.txt
