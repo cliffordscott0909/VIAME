@@ -1,4 +1,4 @@
-# Ingest video pipeline using pytorch descriptors
+# Ingest video pipeline using mouss tracks
 #
 # Runs a mouss detector and video indexer, but without descriptor generation
 
