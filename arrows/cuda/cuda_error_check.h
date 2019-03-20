@@ -33,8 +33,8 @@
 * \brief Header file for CUDA error checking helpers
 */
 
-#ifndef KWIVER_ALGO_CUDA_CUDA_ERROR_CHECK_H_
-#define KWIVER_ALGO_CUDA_CUDA_ERROR_CHECK_H_
+#ifndef KWIVER_ARROWS_CUDA_CUDA_ERROR_CHECK_H_
+#define KWIVER_ARROWS_CUDA_CUDA_ERROR_CHECK_H_
 
 
 #include <cuda_runtime.h>
@@ -54,4 +54,4 @@ void cuda_throw(cudaError_t code, const char *file, int line);
 }  // end namespace arrows
 }  // end namespace kwiver
 
-#endif // KWIVER_ALGO_CUDA_CUDA_ERROR_CHECK_H_
+#endif // KWIVER_ARROWS_CUDA_CUDA_ERROR_CHECK_H_
