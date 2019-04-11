@@ -44,9 +44,11 @@
 #include <vital/algo/image_object_detector.h>
 #include <vital/algo/train_detector.h>
 
+#include <vital/bindings/python/vital/algo/trampoline/image_filter_trampoline.txx>
 #include <vital/bindings/python/vital/algo/trampoline/image_object_detector_trampoline.txx>
 #include <vital/bindings/python/vital/algo/trampoline/train_detector_trampoline.txx>
 
+#include <vital/bindings/python/vital/algo/image_filter.h>
 #include <vital/bindings/python/vital/algo/image_object_detector.h>
 #include <vital/bindings/python/vital/algo/train_detector.h>
 
@@ -57,6 +59,10 @@ namespace py = pybind11;
 PYBIND11_MODULE(algorithm, m)
 {
   algorithm(m);
+
+  register_algorithm<kwiver::vital::algo::image_filter,
+    algorithm_def_if_trampoline<>>(m, "image_filter");
+  image_filter(m);
 
   register_algorithm<kwiver::vital::algo::image_object_detector,
     algorithm_def_iod_trampoline<>>(m, "image_object_detector");
