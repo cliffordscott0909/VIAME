@@ -42,37 +42,12 @@ from kwiver.vital.modules import modules
 from kwiver.vital.tests.helpers import generate_dummy_config
 from kwiver.vital.config import config
 
+
 def _dummy_detector_cfg():
-    return generate_dummy_config(center_x=3,
-                                 center_y=5,
-                                 dx=0.3,
-                                 dy=0.2,
-                                 height=10,
-                                 width=15)
+    return generate_dummy_config(threshold=0.4)
+
 
 class TestVitalImageObjectDetector(object):
-    # Display all the registered image detectors
-    def test_registered_names(self):
-        modules.load_known_modules()
-        registered_detectors = ImageObjectDetector.registered_names()
-        print("All registered image object detectors")
-        for detectors in registered_detectors:
-            print(" " + detectors)
-
-    # Test create function of the detector
-    # For an invalid value it raises RuntimeError
-    @nose.tools.raises(RuntimeError)
-    def test_bad_create(self):
-        # Should fail to create an algorithm without a factory
-        ImageObjectDetector.create("")
-
-    # For a registered object detector it returns an instance of the implementation
-    def test_create(self):
-        modules.load_known_modules()
-        registered_detector = ImageObjectDetector.registered_names()[0]
-        nose.tools.ok_(registered_detector is not None,
-                        "No instance returned from the factory method")
-
     # Test detect function with an instance of example_detector
     # When an image container is not passed it raises TypeError
     @nose.tools.raises(TypeError)
@@ -88,42 +63,5 @@ class TestVitalImageObjectDetector(object):
         image = Image()
         image_container = ImageContainer(image)
         detections = detector.detect(image_container)
-        nose.tools.ok_(detections is not None,
-                       "Unexpected empty detections" )
-        nose.tools.assert_equal(len(detections), 1)
-
-    # Test configuration
-    def test_config(self):
-        modules.load_known_modules()
-        detector = ImageObjectDetector.create("SimpleImageObjectDetector")
-        # Verify that 6 config values are present in example_detector
-        nose.tools.assert_equal(len(detector.get_configuration()), 6)
-        test_cfg = _dummy_detector_cfg()
-        # Verify that the detector has different configuration before setting to test
-        nose.tools.assert_equal(detector.check_configuration(test_cfg), False)
-        detector.set_configuration(test_cfg)
-        # Verify that the config value is being set properly
-        nose.tools.assert_equal(detector.check_configuration(test_cfg), True)
-
-
-    # Test nested configuration
-    def test_nested_config(self):
-        modules.load_known_modules()
-        detector = ImageObjectDetector.create("SimpleImageObjectDetector")
-        nested_cfg = config.empty_config()
-        ImageObjectDetector.get_nested_algo_configuration( "detector",
-                                                            nested_cfg,
-                                                            detector )
-        # Verify that test cfg is set to configuration inside detector
-        # nested configuration uses the name of a detector as an additional configuration
-        # key thus it is checked against 7 rather than 6
-        #nose.tools.assert_equal(len(nested_cfg), 7)
-
-        #test_cfg = _dummy_detector_cfg()
-        #test_cfg.set_value("example_detector:type", "example_detector")
-        #ImageObjectDetector.set_nested_algo_configuration( "example_detector",
-        #                                    test_cfg,
-        #                                    detector )
-        nose.tools.assert_equal(ImageObjectDetector.check_nested_algo_configuration(
-                                                            "detector",
-                                                            nested_cfg), True)
+        nose.tools.ok_(detections is not None, "Unexpected empty detections")
+        nose.tools.assert_equal(len(detections), 0)
