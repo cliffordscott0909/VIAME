@@ -49,4 +49,9 @@ PYBIND11_MODULE( transform_2d_helpers, m )
   {
     return t.map(p);
   });
+
+  m.def( "call_inverse", [] (const kv::transform_2d &t)
+  {
+    return t.inverse();
+  });
 }
