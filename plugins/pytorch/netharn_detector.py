@@ -96,7 +96,6 @@ class NetharnDetector(ImageObjectDetector):
 
         # kwiver configuration variables
         self._kwiver_config = {
-            'mode': "detector",
             'deployed': "",
             'thresh': 0.01,
             'xpu': "0",
@@ -182,24 +181,12 @@ class NetharnDetector(ImageObjectDetector):
                 elif gpu_mem >= 7e9:
                     self._kwiver_config['batch_size'] = 3
 
-        if self._kwiver_config['mode'] == "detector":
-            from bioharn import detect_predict
-            pred_config = detect_predict.DetectPredictConfig()
-            pred_config['batch_size'] = self._kwiver_config['batch_size']
-            pred_config['deployed'] = self._kwiver_config['deployed']
-            pred_config['xpu'] = self._kwiver_config['xpu']
-            self.predictor = detect_predict.DetectPredictor(pred_config)
-        elif self._kwiver_config['mode'] == "frame_classifier":
-            from bioharn import clf_predict
-            pred_config = clf_predict.ClfPredictConfig()
-            pred_config['batch_size'] = self._kwiver_config['batch_size']
-            pred_config['deployed'] = self._kwiver_config['deployed']
-            pred_config['xpu'] = self._kwiver_config['xpu']
-            pred_config['input_dims'] = (256, 256)
-            self.predictor = clf_predict.ClfPredictor(pred_config)
-        else:
-            print( "Invalid mode string " + self._kwiver_config['mode'] )
-            return False
+        from bioharn import detect_predict
+        pred_config = detect_predict.DetectPredictConfig()
+        pred_config['batch_size'] = self._kwiver_config['batch_size']
+        pred_config['deployed'] = self._kwiver_config['deployed']
+        pred_config['xpu'] = self._kwiver_config['xpu']
+        self.predictor = detect_predict.DetectPredictor(pred_config)
 
         self.predictor._ensure_model()
         return True
@@ -216,18 +203,14 @@ class NetharnDetector(ImageObjectDetector):
 
         predictor = self.predictor
 
-        if self._kwiver_config['mode'] == "detector":
-            detections = predictor.predict(path_or_image)
+        detections = predictor.predict(path_or_image)
 
-            # apply threshold
-            flags = detections.scores >= self._thresh
-            detections = detections.compress(flags)
+        # apply threshold
+        flags = detections.scores >= self._thresh
+        detections = detections.compress(flags)
 
-            # convert to kwiver format
-            output = _kwimage_to_kwiver_detections(detections)
-        else:
-            detections = predictor.predict(path_or_image)
-            output = _kwarray_to_kwiver_detections(detections,full_rgb)
+        # convert to kwiver format
+        output = _kwimage_to_kwiver_detections(detections)
         return output
 
 
@@ -327,41 +310,6 @@ def _kwimage_to_kwiver_detections(detections):
     return detected_objects
 
 
-def _kwarray_to_kwiver_detections(detections,image):
-    """
-    Convert kwarray classifications to kwiver deteted object sets
-
-    Args:
-        detected_objects (kwarray)
-
-    Returns:
-        kwiver.vital.types.DetectedObjectSet
-    """
-
-    # extract scores
-    scores = []
-    class_idxs = []
-
-    for item in detections:
-        scores.append(item.conf)
-        class_idxs.append(item.cidx)
-
-    # convert to kwiver format, apply threshold
-    detected_objects = DetectedObjectSet()
-
-    for score, cidx in zip(scores, class_idxs):
-        class_name = detections.classes[cidx]
-
-        bbox_int = np.round(tlbr).astype(np.int32)
-        bounding_box = BoundingBox(0,0,np.shape(image)[0],np.shape(image)[1])
-
-        detected_object_type = DetectedObjectType(class_name, score)
-        detected_object = DetectedObject(
-            bounding_box, score, detected_object_type)
-        detected_objects.add(detected_object)
-    return detected_objects
-
-
 def __vital_algorithm_register__():
     from vital.algo import algorithm_factory
 
@@ -372,7 +320,8 @@ def __vital_algorithm_register__():
             NetharnDetector.static_type_name(), implementation_name):
         return
 
-    algorithm_factory.add_algorithm(implementation_name,
-        "PyTorch Netharn detection routine", NetharnDetector)
+    algorithm_factory.add_algorithm(
+        implementation_name, "PyTorch Netharn detection routine",
+        NetharnDetector)
 
     algorithm_factory.mark_algorithm_as_loaded(implementation_name)
