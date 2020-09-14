@@ -16,7 +16,7 @@ source ${VIAME_INSTALL}/setup_viame.sh
 # Perform indexing operation required for SVM model train
 
 python ${VIAME_INSTALL}/configs/process_video.py --init -d ${INPUT_DIRECTORY} \
-  -p  -o database --build-index \
+  -p ${CONFIG_FILE} -o database --build-index \
   -auto-detect-gt ${ANNOTATION_TYPE} -install ${VIAME_INSTALL}
 
 # Perform actual SVM model generation
