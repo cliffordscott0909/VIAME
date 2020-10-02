@@ -7,13 +7,11 @@ set( sources
 
   dump_klv.cxx
   render_mesh.cxx
-  track_features.cxx
   )
 
 set( headers
   dump_klv.h
   render_mesh.h
-  track_features.h
   )
 
 ###
