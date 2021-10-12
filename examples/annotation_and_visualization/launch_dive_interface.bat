@@ -6,7 +6,7 @@ SET VIAME_INSTALL=.\..\..
 
 CALL "%VIAME_INSTALL%\setup_viame.bat"
 
-REM Run Interface
+REM Launch the DIVE GUI
 
 SET DIVE_VIAME_INSTALL_PATH=%VIAME_INSTALL%
 
