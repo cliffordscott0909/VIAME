@@ -19,5 +19,7 @@ process output
 
 connect from downsampler.output_1
         to   output.image
+connect from downsampler.timestamp
+        to   output.timestamp
 
 # -- end of file --
