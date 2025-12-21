@@ -36,13 +36,13 @@
 #include <plugins/opencv/viame_opencv_plugin_export.h>
 #include <vital/algo/algorithm_factory.h>
 
-#include "ocv_stereo_disparity_map.h"
-#include "ocv_debayer_filter.h"
-#include "ocv_random_hue_shift.h"
-#include "ocv_image_enhancement.h"
-#include "ocv_detect_calibration_targets.h"
-#include "ocv_optimize_stereo_cameras.h"
-#include "ocv_refiner_add_kps_from_mask.h"
+#include "stereo_disparity_map.h"
+#include "debayer_filter.h"
+#include "random_hue_shift.h"
+#include "image_enhancement.h"
+#include "detect_calibration_targets.h"
+#include "optimize_stereo_cameras.h"
+#include "refiner_add_kps_from_mask.h"
 
 #include "split_image_habcam.h"
 
@@ -60,13 +60,13 @@ register_factories( kwiver::vital::plugin_loader& vpm )
     return;
   }
 
-  reg.register_algorithm< ocv_stereo_disparity_map >();
-  reg.register_algorithm< ocv_debayer_filter >();
-  reg.register_algorithm< ocv_image_enhancement >();
-  reg.register_algorithm< ocv_random_hue_shift >();
-  reg.register_algorithm< ocv_detect_calibration_targets >();
-  reg.register_algorithm< ocv_optimize_stereo_cameras >();
-  reg.register_algorithm< ocv_refiner_add_kps_from_mask >();
+  reg.register_algorithm< stereo_disparity_map >();
+  reg.register_algorithm< debayer_filter >();
+  reg.register_algorithm< image_enhancement >();
+  reg.register_algorithm< random_hue_shift >();
+  reg.register_algorithm< detect_calibration_targets >();
+  reg.register_algorithm< optimize_stereo_cameras >();
+  reg.register_algorithm< refiner_add_kps_from_mask >();
   reg.register_algorithm< split_image_habcam >();
 
   reg.mark_module_as_loaded();
