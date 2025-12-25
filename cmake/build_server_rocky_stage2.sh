@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Stage 2: Build remaining components (kwiver, pytorch-libs, viame)
-# This script continues from the Stage 1 artifact which contains fletch and pytorch builds.
-# It builds all remaining components and creates the final release package.
+# Stage 2: Build pytorch
+# This script continues from the Stage 1 artifact which contains fletch builds.
+# It builds pytorch and packages the result for Stage 3 to continue from.
 
 set -x
 set -e
@@ -48,16 +48,19 @@ cd $VIAME_BUILD_DIR
 # Configure Paths [should be removed when no longer necessary by fletch]
 setup_build_environment $VIAME_INSTALL_DIR "" "3.10"
 
-# Build Stage 2: Everything else (kwiver, pytorch-libs, viame)
-echo "Beginning Stage 2 build (kwiver, pytorch-libs, viame), routing build info to build_log_stage2.txt"
+# Build Stage 2 target: pytorch
+echo "Beginning Stage 2 build (pytorch), routing build info to build_log_stage2.txt"
 
-# Run full build and setup libraries - CMake will skip already-built targets from Stage 1
-run_build_and_setup_libraries "$CUDA_DIRECTORY" > build_log_stage2.txt 2>&1
+# Build pytorch (requires fletch from Stage 1)
+echo "Building pytorch..."
+make -j$(nproc) pytorch 2>&1 | tee build_log_stage2.txt
 
-# Verify build success and create tarball
-if verify_build_success build_log_stage2.txt; then
-  create_install_tarball "$VIAME_VERSION" "Linux-64Bit"
-  echo "Stage 2 build completed successfully - Final release package created"
+# Verify Stage 2 completed
+if grep -q "Built target pytorch" build_log_stage2.txt; then
+  echo "Stage 2: pytorch build succeeded"
 else
+  echo "Stage 2: pytorch build FAILED"
   exit 1
 fi
+
+echo "Stage 2 build completed successfully"
