@@ -1,8 +1,8 @@
 #! /bin/bash
 
-# Stage 2: Build remaining components (kwiver, pytorch-libs, viame)
-# This script continues from the Stage 1 artifact which contains fletch and pytorch builds.
-# It builds all remaining components and creates the final release package.
+# Stage 2: Build pytorch
+# This script continues from the Stage 1 artifact which contains fletch builds.
+# It builds pytorch and packages the result for Stage 3 to continue from.
 
 set -x
 set -e
@@ -27,10 +27,6 @@ $VIAME_SOURCE_DIR/cmake/build_server_deps_yum.sh
 # Patch CUDNN when required
 ./viame/cmake/build_server_patch_cudnn.sh
 
-# Use GCC11 for build
-yum install -y gcc-toolset-11
-source /opt/rh/gcc-toolset-11/enable
-
 # Hack for storing paths to CUDA libs for some libraries
 rm -f /usr/local/cuda
 rm -f /usr/local/cuda-12
@@ -52,31 +48,19 @@ export LD_LIBRARY_PATH=$VIAME_INSTALL_DIR/lib:$VIAME_INSTALL_DIR/lib/python3.10:
 export C_INCLUDE_PATH=$VIAME_INSTALL_DIR/include/python3.10:$C_INCLUDE_PATH
 export CPLUS_INCLUDE_PATH=$VIAME_INSTALL_DIR/include/python3.10:$CPLUS_INCLUDE_PATH
 
-# Build Stage 2: Everything else (kwiver, pytorch-libs, viame)
-echo "Beginning Stage 2 build (kwiver, pytorch-libs, viame), routing build info to build_log_stage2.txt"
+# Build Stage 2 target: pytorch
+echo "Beginning Stage 2 build (pytorch), routing build info to build_log_stage2.txt"
 
-# Run full build - CMake will skip already-built targets from Stage 1
-../cmake/build_server_linux_build.sh $CUDA_DIRECTORY > build_log_stage2.txt 2>&1
+# Build pytorch (requires fletch from Stage 1)
+echo "Building pytorch..."
+make -j$(nproc) pytorch 2>&1 | tee build_log_stage2.txt
 
-# Output check statements
-if grep -q "Built target viame" build_log_stage2.txt; then
-  echo "VIAME Build Succeeded"
-
-  # Make tarball of install
-  mv install viame
-  rm VIAME-${VIAME_VERSION}-Linux-64Bit.tar.gz ||:
-  tar -zcvf VIAME-${VIAME_VERSION}-Linux-64Bit.tar.gz viame
-  mv viame install
+# Verify Stage 2 completed
+if grep -q "Built target pytorch" build_log_stage2.txt; then
+  echo "Stage 2: pytorch build succeeded"
 else
-  echo "VIAME Build Failed"
+  echo "Stage 2: pytorch build FAILED"
   exit 1
 fi
 
-if grep -q "fixup_bundle: preparing..." build_log_stage2.txt; then
-  echo "Fixup Bundle Called Successfully"
-else
-  echo "Error: Fixup Bundle Not Called"
-  exit 1
-fi
-
-echo "Stage 2 build completed successfully - Final release package created"
+echo "Stage 2 build completed successfully"
