@@ -44,7 +44,7 @@ process tracker
   block refiner:sam3
     :grounding_model_id                        none
     :device                                    cuda
-    :text_query                                object, animal, vehicle, person
+    :text_query                                mammal, bird, fish, reptile, amphibian, invertebrate
     :min_mask_area                             10
     :resegment_existing                        true
     :add_new_objects                           true
