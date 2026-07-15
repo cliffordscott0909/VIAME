@@ -23,7 +23,8 @@ public:
   static constexpr char const* name = "auto";
 
   static constexpr char const* description = "Automatically detect a transform "
-    "type stored in either an ITK (.h5) or simple homography (.txt) format.";
+    "type stored in either an ITK (.h5), DIVE camera registration (.json), or "
+    "simple homography (.txt) format.";
 
   /// Constructor
   auto_detect_transform_io();
