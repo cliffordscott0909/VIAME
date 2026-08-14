@@ -11,6 +11,10 @@ process input1
   :video_filename                                       cam1_images.txt
   :frame_time                                           1
   :exit_on_invalid                                      false
+  # Keep the directory on file_name: the align_cameras process opens these
+  # paths itself (cv2), so a bare basename only resolves when the working
+  # directory happens to be the image directory.
+  :no_path_in_name                                      false
 
   :video_reader:type                                    image_list
 
@@ -40,6 +44,10 @@ process input2
   :video_filename                                       cam2_images.txt
   :frame_time                                           1
   :exit_on_invalid                                      false
+  # Keep the directory on file_name: the align_cameras process opens these
+  # paths itself (cv2), so a bare basename only resolves when the working
+  # directory happens to be the image directory.
+  :no_path_in_name                                      false
 
   :video_reader:type                                    image_list
 
@@ -69,6 +77,10 @@ process input3
   :video_filename                                       cam3_images.txt
   :frame_time                                           1
   :exit_on_invalid                                      false
+  # Keep the directory on file_name: the align_cameras process opens these
+  # paths itself (cv2), so a bare basename only resolves when the working
+  # directory happens to be the image directory.
+  :no_path_in_name                                      false
 
   :video_reader:type                                    image_list
 
