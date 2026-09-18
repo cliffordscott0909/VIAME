@@ -1,11 +1,15 @@
 # =============================================================================
 # Title: Curved measurement from annotations pipeline
 #
-# Description: Measures the curved length of annotated centerlines (head,
-# spine_NNN, tail keypoints) using Fast-Foundation-Stereo dense disparity.
-# Every vertex is transferred to the right camera and, in bidirectional mode,
-# back again through an independent right-reference disparity before the
-# lengths of both curves must agree. Uses model: fast_foundation_stereo_l.onnx.
+# Description: Measures curved fish lengths using Fast-Foundation-Stereo dense
+# disparity. A detection with drawn spine keypoints is measured as drawn; one
+# with a mask (polygon) and head/tail gets its centerline from the mask
+# skeleton, written back as spine keypoints. Every vertex is transferred to
+# the right camera and, in bidirectional mode, back again through an
+# independent right-reference disparity before the lengths of both curves
+# must agree. Boxes without masks or head/tail are left unmeasured; see the
+# default-fish curved_fish variant to add both automatically.
+# Uses model: fast_foundation_stereo_l.onnx.
 # Outputs to computed_tracks1.csv and computed_tracks2.csv.
 #
 # Requires Calibration: True
@@ -43,6 +47,10 @@ process measurer
     # Invalid where the point falls outside the right image
     remove_invisible                           = true
   endblock
+
+  :centerline_source                           auto     # DIVE_PARAM["Centerline Source (auto, keypoints, mask)", string]
+  :centerline_vertices                         8        # DIVE_PARAM["Centerline Vertices", range_int, 4, 64]
+  :centerline_smoothing                        2.0      # DIVE_PARAM["Skeleton Smoothing (px)", range_float, 0, 20, 0.5]
 
   # bidirectional runs a second inference on the swapped, flipped pair so the
   # right-reference disparity is independent of the forward one.
@@ -95,6 +103,7 @@ process track_writer1
   :: write_object_track
   :file_name                                   computed_tracks1.csv
   :writer:type                                 viame_csv
+  :writer:viame_csv:mask_to_poly_points        30
 
 connect from measurer.object_track_set1
         to   track_classifier1.object_track_set
@@ -114,6 +123,7 @@ process track_writer2
   :: write_object_track
   :file_name                                   computed_tracks2.csv
   :writer:type                                 viame_csv
+  :writer:viame_csv:mask_to_poly_points        30
 
 connect from measurer.object_track_set2
         to   track_classifier2.object_track_set
