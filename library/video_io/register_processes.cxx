@@ -4,10 +4,10 @@
 
 /**
  * \file
- * \brief Video and image process registration
+ * \brief Video process registration
  *
- * Imported from kwiver in P5-T04: the four video and image processes from
- * `sprokit/processes/core` and `image_viewer` from `sprokit/processes/ocv`.
+ * Imported from kwiver in P5-T04: the video processes from
+ * `sprokit/processes/core`. The single-image processes are `image_io`'s.
  * The processes themselves are unchanged and are still in kwiver's
  * namespace; what moved is where they are built and where they register.
  *
@@ -24,8 +24,6 @@
 
 #include "detect_shot_breaks_process.h"
 #include "frame_list_process.h"
-#include "image_file_reader_process.h"
-#include "image_writer_process.h"
 #include "read_habcam_metadata_process.h"
 #include "video_input_process.h"
 #include "video_output_process.h"
@@ -71,14 +69,6 @@ register_factories( viame::registry& vpm )
     viame::video_output_process, "video_output",
     "Writes video file based on sequential images with optional metadata "
     "per frame." )
-
-  VIAME_REGISTER_PROCESS(
-    viame::image_writer_process, "image_writer",
-    "Write image to disk." )
-
-  VIAME_REGISTER_PROCESS(
-    viame::image_file_reader_process, "image_file_reader",
-    "Reads an image file given the file name." )
 
   VIAME_REGISTER_PROCESS(
     viame::frame_list_process, "frame_list_input",
